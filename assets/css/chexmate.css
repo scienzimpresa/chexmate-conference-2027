@@ -1916,3 +1916,22 @@ header.major p {
 .map-route-link a {
 	font-weight: 700;
 }
+
+/* CHEX-MATE: compact logistics tabs */
+.logistics-tabs-section.minimal-page {
+    min-height: 0;
+    height: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 0;
+}
+.logistics-tabs-section .content-tabs {
+    margin-bottom: 0;
+}
+.logistics-tabs-section + .simple-section {
+    padding-top: 1.75rem;
+}
+@media screen and (max-width: 736px) {
+    .logistics-tabs-section.minimal-page { padding-top: 1rem; }
+    .logistics-tabs-section + .simple-section { padding-top: 1.25rem; }
+}
+/* /CHEX-MATE: compact logistics tabs */

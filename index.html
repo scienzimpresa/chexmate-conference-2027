@@ -12,6 +12,114 @@
 		<meta name="description" content="CHEX-MATE Conference 2027 — Astrophysics and Cosmology of Galaxy Clusters and Groups." />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/chexmate.css" />
+
+		<!-- Home-only overrides: no change to the shared stylesheet -->
+		<style>
+			#themes .theme-card { display: flex; align-items: flex-start; gap: 1.2rem; }
+			#themes .theme-card::after { display: none; }
+			#themes .theme-card .inner { margin: 0; min-width: 0; flex: 1; }
+			#themes .theme-thumbnail {
+				width: 84px; height: 84px; flex: 0 0 84px; margin: 0;
+				border-radius: 50%; overflow: hidden; padding: 0; display: block;
+				background: #19233d; border: 1px solid #dcd9e5;
+			}
+			#themes .theme-thumbnail img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; border-radius: 50%; }
+			#themes .theme-image-credits { margin: .25rem 0 1.4rem; font-size: .75rem; color: #666; }
+			#themes .theme-image-credits summary { cursor: pointer; }
+			#themes .theme-image-credits ul { margin: .6rem 0 0; padding-left: 1.2rem; }
+			.home-partners .partner-strip-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr); gap: 1.5rem; align-items: start; }
+			.home-partners .partner-item { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .45rem; }
+			.home-partners .partner-logo-slot { width: 100%; height: 124px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 0; }
+			.home-partners .partner-logo { display: block; flex-shrink: 0; object-fit: contain; width: auto; height: 100px; max-width: 100%; margin: 0; }
+			/* The INAF PNG contains substantial transparent margins. Scale the canvas,
+			   not the artwork: the visible logo is comparable in height to INFN. */
+			.home-partners .partner-logo-inaf { height: 212px; width: auto; max-width: none; }
+			.home-partners .partner-logo-torvergata { width: 100%; max-width: 420px; height: 100px; }
+			.home-partners .partner-caption { margin: 0; line-height: 1.35; text-align: center; }
+			@media screen and (max-width: 980px) {
+				.home-partners .partner-strip-inner { grid-template-columns: 1fr; gap: 1.1rem; }
+				.home-partners .partner-logo-slot { max-width: 420px; }
+			}
+			@media screen and (max-width: 640px) {
+				#themes .theme-card { gap: .9rem; }
+				#themes .theme-thumbnail { width: 66px; height: 66px; flex-basis: 66px; }
+				.home-partners .partner-logo-slot { height: 108px; }
+				.home-partners .partner-logo { height: 84px; }
+				.home-partners .partner-logo-inaf { height: 179px; }
+				.home-partners .partner-logo-torvergata { height: 84px; max-width: 320px; }
+			}
+		</style>
+	<!-- CHEX-MATE: aligned institutional logos -->
+<style id="aligned-partner-logos">
+    /* Equal-width columns; the order is the existing HTML order. */
+    .partner-strip .partner-strip-inner {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        gap: clamp(0.8rem, 3vw, 2rem);
+    }
+    .partner-strip .partner-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 0;
+        gap: .45rem;
+        margin: 0;
+    }
+    .partner-strip .partner-item > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 132px;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+    }
+    .partner-strip .partner-item .partner-logo {
+        display: block;
+        width: auto;
+        height: 104px;
+        max-width: 100%;
+        flex-shrink: 0;
+        object-fit: contain;
+        object-position: center;
+        margin: 0;
+    }
+    /* Keep the previous compensation for the transparent INAF PNG. */
+    .partner-strip .partner-item .partner-logo-inaf {
+        height: 212px;
+        width: auto;
+        max-width: none;
+    }
+    .partner-strip .partner-item .partner-logo-torvergata {
+        width: 100%;
+        max-width: 420px;
+        height: 104px;
+    }
+    .partner-strip .partner-item .partner-caption {
+        margin: 0;
+        text-align: center;
+        line-height: 1.35;
+    }
+    @media screen and (max-width: 736px) {
+        .partner-strip .partner-strip-inner {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+        }
+        .partner-strip .partner-item > a {
+            max-width: 320px;
+            height: 112px;
+        }
+        .partner-strip .partner-item .partner-logo { height: 88px; }
+        .partner-strip .partner-item .partner-logo-inaf { height: 179px; }
+        .partner-strip .partner-item .partner-logo-torvergata { height: 88px; }
+    }
+</style>
+<!-- /CHEX-MATE: aligned institutional logos -->
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
@@ -76,7 +184,7 @@
 					<div class="row">
 						<section class="col-6 col-12-narrower">
 							<div class="box post theme-card">
-								<div class="theme-number">01</div>
+								<div class="theme-number theme-thumbnail"><img src="images/theme-icm.jpg" alt="Abell 2029 — Chandra X-ray image" loading="lazy" onerror="this.onerror=null;this.src='https://chandra.cfa.harvard.edu/photo/2003/abell2029/abell2029_xray.jpg';" /></div>
 								<div class="inner">
 									<h3>Thermodynamics of the ICM</h3>
 									<p>Temperature, density, entropy and pressure profiles from cluster cores to the outskirts.</p>
@@ -85,7 +193,7 @@
 						</section>
 						<section class="col-6 col-12-narrower">
 							<div class="box post theme-card">
-								<div class="theme-number">02</div>
+								<div class="theme-number theme-thumbnail"><img src="images/theme-cosmology.jpg" alt="Abell 1689 — gravitational lensing" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.esahubble.org/archives/images/screen/heic1317a.jpg';" /></div>
 								<div class="inner">
 									<h3>Mass calibration &amp; cosmology</h3>
 									<p>Hydrostatic masses, weak lensing and the systematics that shape cluster cosmology.</p>
@@ -96,7 +204,7 @@
 					<div class="row">
 						<section class="col-6 col-12-narrower">
 							<div class="box post theme-card">
-								<div class="theme-number">03</div>
+								<div class="theme-number theme-thumbnail"><img src="images/theme-mergers.jpg" alt="Bullet Cluster — merging galaxy clusters" loading="lazy" onerror="this.onerror=null;this.src='https://chandra.si.edu/photo/2008/bullet/bullet.jpg';" /></div>
 								<div class="inner">
 									<h3>Cluster assembly &amp; mergers</h3>
 									<p>Dynamical state, shocks, turbulence and the imprint of hierarchical structure formation.</p>
@@ -105,7 +213,7 @@
 						</section>
 						<section class="col-6 col-12-narrower">
 							<div class="box post theme-card">
-								<div class="theme-number">04</div>
+								<div class="theme-number theme-thumbnail"><img src="images/theme-multiwavelength.jpg" alt="MS 0735.6+7421 — X-ray, optical and radio composite" loading="lazy" onerror="this.onerror=null;this.src='https://www.chandra.si.edu/photo/2006/ms0735/ms0735.jpg';" /></div>
 								<div class="inner">
 									<h3>Multi-wavelength synergies</h3>
 									<p>Joint science with radio, SZ, optical/IR surveys and numerical simulations.</p>
@@ -113,6 +221,15 @@
 							</div>
 						</section>
 					</div>
+					<details class="theme-image-credits">
+						<summary>Science image credits</summary>
+						<ul>
+							<li><a href="https://chandra.cfa.harvard.edu/photo/2003/abell2029/index.html" target="_blank" rel="noopener noreferrer">Abell 2029 — Chandra X-ray image</a> — NASA/CXC/UCI/A. Lewis et al.. Displayed as a circular crop.</li>
+							<li><a href="https://esahubble.org/images/heic1317a/" target="_blank" rel="noopener noreferrer">Abell 1689 — gravitational lensing</a> — NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Blakeslee (NRC Herzberg Astrophysics Program, Dominion Astrophysical Observatory), and H. Ford (JHU). Displayed as a circular crop.</li>
+							<li><a href="https://chandra.si.edu/photo/2008/bullet/" target="_blank" rel="noopener noreferrer">Bullet Cluster — merging galaxy clusters</a> — X-ray: NASA/CXC/CfA/M. Markevitch et al.; Optical: NASA/STScI; Magellan/U. Arizona/D. Clowe et al.. Displayed as a circular crop.</li>
+							<li><a href="https://www.chandra.si.edu/photo/2006/ms0735/" target="_blank" rel="noopener noreferrer">MS 0735.6+7421 — X-ray, optical and radio composite</a> — X-ray: NASA/CXC/Univ. Waterloo/B. McNamara; Optical: NASA/ESA/STScI/Univ. Waterloo/B. McNamara; Radio: NRAO/Ohio Univ./L. Birzan et al.. Displayed as a circular crop.</li>
+						</ul>
+					</details>
 				</div>
 			</section>
 			<!-- Committees -->
@@ -128,9 +245,10 @@
 									<li><strong>Iacopo Bartalucci</strong><span>Chair</span></li>
 									<li><strong>Stefano Ettori</strong><span>Co-Chair</span></li>
 									<li><strong>Alessandro Berlingeri</strong><span>Local organisation</span></li>
-									<li><strong>Federico De Luca</strong><span>Local organisation</span></li>
-									<li><strong>Alpish Srivastava</strong><span>Local organisation</span></li>
-									<li><strong>Francesco Guidi</strong><span>Local organisation</span></li>
+									<li><strong>Ilaria Berlingeri</strong><span>Local organisation</span></li>
+									<li><strong>Federico De Luca</strong><span>Local support</span></li>
+									<li><strong>Alpish Srivastava</strong><span>Local support</span></li>
+									<li><strong>Francesco Guidi</strong><span>Local support</span></li>
 								</ul>
 							</div>
 						</section>
@@ -143,6 +261,7 @@
 									<div>Gabriel W. Pratt</div>
 									<div>Stefano Ettori</div>
 									<div>Pasquale Mazzotta</div>
+									<div>Iacopo Bartalucci</div>
 									<div>Annalisa Bonafede</div>
 									<div>Rossella Cassano</div>
 									<div>Dominique Eckert</div>
@@ -182,22 +301,26 @@
 			</section>
 
 			<!-- Supporting institutions -->
-			<section class="partner-strip" aria-label="Supporting institutions">
+			<section class="partner-strip home-partners" aria-label="Supporting institutions">
 				<div class="container partner-strip-inner">
-					<div class="partner-item">
-						<a href="https://www.infn.it/" target="_blank" rel="noopener noreferrer" aria-label="INFN — Istituto Nazionale di Fisica Nucleare">
-							<img class="partner-logo partner-logo-infn" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Logo_INFN.png" alt="INFN — Istituto Nazionale di Fisica Nucleare" />
+					<div class="partner-item partner-torvergata">
+						<a class="partner-logo-slot" href="https://web.uniroma2.it/en" target="_blank" rel="noopener noreferrer" aria-label="Università degli Studi di Roma Tor Vergata">
+							<img class="partner-logo partner-logo-torvergata" src="images/partner-torvergata.png" alt="Università degli Studi di Roma Tor Vergata" loading="lazy" onerror="this.onerror=null;this.src='https://web.uniroma2.it/assets-web/images/logo/logo.png';" />
+						</a>
+					</div>
+					<div class="partner-item partner-inaf">
+						<a class="partner-logo-slot" href="http://www.inaf.it/en" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica">
+							<img class="partner-logo partner-logo-inaf" src="images/partner-inaf.png" alt="INAF — Istituto Nazionale di Astrofisica" loading="lazy" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/4/41/Inaf-fondo-trasparente.png';" />
+						</a>
+					</div>
+					<div class="partner-item partner-infn">
+						<a class="partner-logo-slot" href="https://www.infn.it/en" target="_blank" rel="noopener noreferrer" aria-label="INFN — Istituto Nazionale di Fisica Nucleare">
+							<img class="partner-logo partner-logo-infn" src="images/partner-infn.png" alt="INFN — Istituto Nazionale di Fisica Nucleare" loading="lazy" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/e/e5/Logo_INFN.png';" />
 						</a>
 						<p class="partner-caption">Realizzato con il contributo dell’INFN</p>
-					</div>
-					<div class="partner-item">
-						<a href="https://www.inaf.it/" target="_blank" rel="noopener noreferrer" aria-label="INAF — Istituto Nazionale di Astrofisica">
-							<img class="partner-logo partner-logo-inaf" src="https://upload.wikimedia.org/wikipedia/commons/4/41/Inaf-fondo-trasparente.png" alt="INAF — Istituto Nazionale di Astrofisica" />
-						</a>
-					</div>
+					</div>	
 				</div>
 			</section>
-
 
 			<!-- Footer -->
 			<div id="footer" class="chex-footer compact-footer">
@@ -214,7 +337,7 @@
 						</section>
 					</div>
 				</div>
-				<div class="last-update">Last update on November 20, 2026</div>
+				<div class="last-update">Last update on December 2, 2026</div>
 				<div class="copyright">
 					<ul class="menu">
 						<li>CHEX-MATE Conference 2027</li>
